@@ -6,6 +6,12 @@ merged into `main` with `--no-ff`; the merge commit is given in brackets.
 
 ## [Unreleased]
 
+### Fixed (`fix/readme-credits-diagrams`)
+- The login and deploy-puzzle sequence diagrams in `docs/architecture.md` now render (a semicolon in the message
+  text ended the Mermaid statement early).
+- README: the music is described correctly (three MP3 tracks played with HTML Audio, not procedural), and the
+  Google Flow loop videos in `client/public/media/loops/` are credited.
+
 ### Changed (`docs/code-comments`)
 - Explanatory comments added across the server, game engine, client UI, tests and tooling (what each file,
   function and key piece of logic does). The per-file AI header line was removed from code files and replaced by
