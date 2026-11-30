@@ -52,7 +52,7 @@ only shows pictures and sends controls and answers.
   - Sound: music and effects volume sliders and a mute;
   - Accessibility: high contrast, large text and reduced motion;
   - Account: change password, log out, log out everywhere, delete account, and the admin screen for admins.
-- **Music and sound:** procedural menu and battle music (Web Audio, no audio files) that crossfades when a
+- **Music and sound:** menu, battle and puzzle music tracks (MP3 files, see Credits) that crossfade when a
   battle starts or ends; effects for every weapon; a chime or buzzer for each Banana answer.
 - **Accounts:** register (with a live "name is free" check), log in with an optional "remember me" (30 days),
   bcrypt-hashed passwords, an HttpOnly session cookie, login limits per name+IP and per IP, "forgot password"
@@ -130,7 +130,7 @@ How the integration works:
 | Database | MongoDB with Mongoose (sessions are stored in MongoDB too) |
 | Real time | Socket.io (WebSocket, with HTTP long-polling as a fallback) |
 | Passwords | bcryptjs (cost 10) |
-| Browser | React 19 for screens, a plain JavaScript canvas engine for the battle, Web Audio for sound and music |
+| Browser | React 19 for screens, a plain JavaScript canvas engine for the battle, Web Audio for sound effects, HTML Audio for the music tracks |
 | Build | Vite 8 |
 | Tests | Node's built-in test runner (`node --test`) with mongodb-memory-server |
 | CI | GitHub Actions (`.github/workflows/ci.yml`) |
@@ -447,8 +447,8 @@ It runs `git archive` on the current commit (`HEAD`), so only committed files go
   and socket.io-client, React and React DOM, Vite and @vitejs/plugin-react, mongodb-memory-server, Playwright
   (end-to-end tests) and Swagger UI (the `/api/docs` page, loaded from a CDN).
 - Gameplay and screen layout are inspired by Mini Militia Classic. The in-game art, sounds and names are original
-  (drawn in code and made with Web Audio); the only exceptions are the gun shot recordings (above) and the home-page
-  trailer, its poster and the story clips cut from it (below).
+  (drawn in code and made with Web Audio); the only exceptions are the music and gun shot recordings (above), and the
+  home-page trailer, its poster, the story clips and the short loop videos (below).
 - Ideas such as room codes, XP ranks and the daily challenge were compared with other students' Banana API games
   (see `docs/evaluation.md`); no code was copied from them.
 - The home page trailer (`client/public/media/trailer.mp4`, about 1 minute, "Crack the Code") joins clips generated
@@ -459,6 +459,8 @@ It runs `git archive` on the current commit (`HEAD`), so only committed files go
   in-game art only and not the assessed video.
   The story clips in `client/public/media/clips/` (videos and poster frames) are short cuts from the clips
   generated with Google Flow.
+- The short looping videos in `client/public/media/loops/` (each map, each power and the avatar hero, with poster
+  frames) are cut from clips generated with Google Flow (Veo) from my own prompts.
 - **Use of AI:** the code was written with help from Claude (Anthropic), an AI coding assistant. Every change was
   reviewed, tested (234 automated tests plus browser tests and CI) and committed by Sayub Shakya. Until 22 Nov 2026
   each code file carried a one-line header saying so (visible in the git history); it was then replaced by this

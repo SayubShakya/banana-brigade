@@ -110,7 +110,7 @@ sequenceDiagram
     S->>D: set lastLoginAt
     S->>S: req.session.regenerate() (new id)
     S->>D: save session {userId, username, role, puzzles, createdAt, device}
-    S-->>B: 200 {user} + Set-Cookie brigade.sid (HttpOnly, SameSite=Lax; 2 h, or 30 days with remember me)
+    S-->>B: 200 {user} + Set-Cookie brigade.sid (HttpOnly, SameSite=Lax, 2 h, or 30 days with remember me)
   end
   B->>S: GET /api/auth/me (cookie sent automatically)
   S->>D: load session by id, then the user by userId
@@ -136,7 +136,7 @@ sequenceDiagram
   alt a puzzle is ready
     Pool-->>S: {image, solution, source: live}
   else none ready
-    Pool->>A: GET api.php?out=json&base64=yes (5 s timeout; up to 2 retries after 300 ms and 900 ms)
+    Pool->>A: GET api.php?out=json&base64=yes (5 s timeout, up to 2 retries after 300 ms and 900 ms)
     A-->>Pool: {"question": "<base64 PNG>", "solution": 7}
     Note over Pool: slower than 2.5 s, failed, or circuit open: use the reserve (source: reserve)
   end
