@@ -346,15 +346,15 @@ verification.
 | Version control | Annotated release tags for each milestone: `v0.1-login`, `v0.2-gameplay`, `v0.3-mongo-react`, `v0.4-multiplayer`, `v0.5-campaign`, `v1.0.0` … `v1.4.0` | `git tag -n` |
 | Version control | SQLite to MongoDB swap kept in history | commits `fadda7c` and `75afbbd` (then `server/db.js`, today `server/repositories/`) |
 | Event-driven | Browser event bus (observer pattern) | `client/src/services/eventBus.js:5-36` |
-| Event-driven | Engine emits, HUD and sound listen | `client/src/game/world.js:257`, `client/src/game/world.js:379`, `client/src/game/hud.js:93`, `client/src/game/sound.js:375` |
+| Event-driven | Engine emits, HUD and sound listen | `client/src/game/world.js:257`, `client/src/game/world.js:391`, `client/src/game/hud.js:93`, `client/src/game/sound.js:432` |
 | Event-driven | React subscribes with a hook | `client/src/hooks/useBus.js:12-16`, `client/src/controllers/useBattle.js:59-70` |
 | Event-driven | Music crossfades on `game:state` | `client/src/game/music.js:82-85` |
-| Event-driven | DOM events to bus events | `client/src/game/input.js:156-172` |
-| Event-driven | Banana Meter and supply drop: answer → meter → X → drop | `client/src/game/GameSession.js:79-110`, `client/src/game/world.js:282-315`, `client/src/game/hud.js:121-126` |
+| Event-driven | DOM events to bus events | `client/src/game/input.js:164-174` |
+| Event-driven | Banana Meter and supply drop: answer → meter → X → drop | `client/src/game/GameSession.js:85-116`, `client/src/game/world.js:282-315`, `client/src/game/hud.js:121-126` |
 | Event-driven | Boot Camp driven by bus events | `client/src/game/tutorial.js:29`, `client/src/game/tutorial.js:100-118` |
 | Event-driven | Server `EventEmitter` achievements | `server/services/achievements.js:41-126` |
 | Event-driven | Live event feed: server `EventEmitter` → Socket.io room `admins` → React | `server/services/eventLog.js:20-60`, `server/realtime/socket.js:43-57`, `client/src/views/Admin/LiveEvents.jsx` |
-| Event-driven | Socket.io handlers, 30 Hz timer | `server/realtime/rooms.js:158-306`, `server/realtime/match.js:214-217` |
+| Event-driven | Socket.io handlers, 30 Hz timer | `server/realtime/rooms.js:179-349`, `server/realtime/match.js:231-234` |
 | Interoperability | Calling the Banana API (timeout, up to 2 retries with backoff and jitter) | `server/services/bananaApi.js:89-170` (`createBananaApi` to `fetchPuzzle`) |
 | Interoperability | Parsing JSON, CSV and base64 | `server/services/bananaApi.js:34-74` |
 | Interoperability | Pool, reserve, deadline, circuit breaker | `server/services/pool.js:73-85`, `server/services/pool.js:165-196` |
@@ -364,11 +364,11 @@ verification.
 | Interoperability | API versioning, OpenAPI 3 + Swagger UI, public CORS leaderboard | `server/middleware/apiVersion.js:8-11`, `server/app.js:71-72`, `server/routes/openapi.js`, `tests/integration/openapi.test.js` |
 | Interoperability | WebSocket protocol | `docs/api.md` (Socket.io protocol), `server/realtime/rooms.js`, `client/src/net/socket.js:37-43` |
 | Virtual identity | Session cookie settings | `server/middleware/session.js:15-33` |
-| Virtual identity | Register, hash, login, limits per name+IP and per IP, logout | `server/routes/auth.js:11-13`, `server/services/authService.js:47-51`, `:80-143`, `server/services/rateLimiter.js:28-46`, `server/repositories/rateLimitRepository.js:16-33` (`bumpCounter`) |
+| Virtual identity | Register, hash, login, limits per name+IP and per IP, logout | `server/routes/auth.js:11-13`, `server/services/authService.js:47-51`, `:80-142`, `server/services/rateLimiter.js:28-46`, `server/repositories/rateLimitRepository.js:16-33` (`bumpCounter`) |
 | Virtual identity | Signed-in devices list, sign out one device, download my data | `server/services/sessions.js` (`listSessionsFor`, `endSessionByHandle`), `server/routes/auth.js:23-25`, `server/services/accountService.js`, `server/repositories/userRepository.js` (`exportUser`) |
-| Virtual identity | Forgot password: single-use, hashed, 30-minute reset link | `server/services/authService.js:230-279`, `client/src/views/Login/Login.jsx` |
+| Virtual identity | Forgot password: single-use, hashed, 30-minute reset link | `server/services/authService.js:240-284`, `client/src/views/Login/Login.jsx` |
 | Virtual identity | Session regeneration, remember me | `server/lib/httpSession.js:17-33` |
-| Virtual identity | Log out everywhere (`/logout-all`), change password (`/password`), delete account (`/account`), username check (`/available`), active sessions (`/sessions`) | `server/services/authService.js:146-180`, `:281-295`, `server/services/sessions.js:11-93` |
+| Virtual identity | Log out everywhere (`/logout-all`), change password (`/password`), delete account (`/account`), username check (`/available`), active sessions (`/sessions`) | `server/services/authService.js:145-184`, `:292-301`, `server/services/sessions.js:11-93` |
 | Virtual identity | Authorisation middleware (user loaded from the database) | `server/middleware/auth.js:12-63` |
 | Virtual identity | Suspend/restore (sessions and sockets ended, login refused) and the audit log | `server/routes/admin.js`, `server/services/adminService.js:77-99`, `server/middleware/auth.js:26-31` (suspended check), `server/models/auditLog.js` |
 | Virtual identity | Admin roles | `server/services/adminService.js:60-71`, `client/src/views/Admin/Admin.jsx` |
