@@ -6,6 +6,10 @@ merged into `main` with `--no-ff`; the merge commit is given in brackets.
 
 ## [Unreleased]
 
+### Fixed (`fix/readme-line-numbers`)
+- README "Four themes: where to look": ten file and line references that had moved after the code comments
+  were added now point to the right lines again (for example `world.js:391` for `match:ended`).
+
 ### Fixed (`fix/readme-credits-diagrams`)
 - The login and deploy-puzzle sequence diagrams in `docs/architecture.md` now render (a semicolon in the message
   text ended the Mermaid statement early).
